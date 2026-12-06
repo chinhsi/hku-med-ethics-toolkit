@@ -1,5 +1,9 @@
 # Current MEd sources
 
+## Master's consent output, updated 7 December 2026
+
+For Prof. Lin's MEd student version, omit HREC/reference-number and approval-expiry fields, including empty lines, in all consent languages and audiences. Use the student's voice and identify their research supervisor. This is the requested MEd template distinction; it does not change the approval route or replace the supervisor telephone required by checklist item 18. Participant-rights enquiry contacts remain distinct from an approval number. The institutional source verification date below is unchanged.
+
 Verified **26 November 2026** using the logged-in [HKU Faculty of Education page](https://web.edu.hku.hk/research/ethics-application) and its 30 October 2026 downloads. Recheck before real submission. Official files are linked, not redistributed under MIT.
 
 | Use | Official source |

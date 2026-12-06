@@ -15,6 +15,10 @@ Choose the actual audiences: adult/teacher, principal school permission, parent 
 
 ## One consistent pack
 
+Write in the master's student researcher's voice: identify the actual programme and supervisor, invite the relevant audience, and use “please contact me ... or my research project supervisor ...” in the contact paragraph. Use equivalent natural Traditional and Simplified Chinese. Do not write as a staff principal investigator or as the supervisor. Keep child-facing language appropriate to the stated reading level.
+
+**This MEd version does not include or request HREC number/reference number, ethics-reference-number or approval-expiry fields in consent documents, including blank placeholders.** Apply this to all audiences and all three languages, whether using the script or writing directly with AI. Participant-rights enquiry contacts are a separate matter and do not imply approval. Do not copy number fields from the upstream doctoral/general templates.
+
 Unless otherwise requested generate **en, zh-Hant, zh-Hans**, separate Word files per audience. The upstream [English](reference/language-en.md) and [Chinese](reference/language-zh.md) banks are wording examples; **current rules and supplied facts override old defaults**. Do not copy staff-PI introductions, automatic minimal-risk/3-year-retention claims, absolute confidentiality, unlimited deletion promises, future reuse, or claims that parental permission is already obtained.
 
 Write complete role-specific sections: purpose; procedures (duration, occasions, location, language, data and pilot/main scope); risks/mitigation; benefits; compensation; privacy/legal limits; storage/location/access; retention/destruction; voluntary participation, withdrawal/deletion method/cut-off; power safeguards; matching if any. Principal letters describe permitted school activities, parents read about their child, assent uses the child's reading level.

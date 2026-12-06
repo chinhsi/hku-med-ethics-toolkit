@@ -35,6 +35,21 @@ class PackTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pack.check(self.study, ROOT/'examples')
 
+    def test_master_student_voice_and_no_hrec_number_in_every_audience_and_language(self):
+        forbidden = ('HREC Reference Number', 'Approval expiry', '參考編號', '参考编号', '批准有效期')
+        contacts = {'en': 'or my research project supervisor', 'zh-Hant': '或本人的研究導師', 'zh-Hans': '或本人的研究导师'}
+        for audience in pack.ROLES:
+            doc = copy.deepcopy(self.study['documents'][0])
+            doc['audience'] = audience
+            for lang in pack.LANGS:
+                with self.subTest(audience=audience, lang=lang):
+                    text = pack.consent(self.study, doc, lang)
+                    self.assertIn(self.study['student']['programme'], text)
+                    self.assertIn(self.study['supervisor']['name'], text)
+                    self.assertIn(contacts[lang], text)
+                    for phrase in forbidden:
+                        self.assertNotIn(phrase, text)
+
     def test_no_human_project_still_has_application_and_summary(self):
         self.study.update(human_participants=False, school_based=False, recording_modes=[], documents=[], instruments=[])
         with tempfile.TemporaryDirectory() as tmp:

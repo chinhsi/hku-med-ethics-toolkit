@@ -207,10 +207,24 @@ def common_contacts(study, lang):
     fields = [value(a.get('name')), value(a.get('programme')), value(a.get('email')),
               value(b.get('name')), value(b.get('email')), value(b.get('phone'))]
     if lang == 'en':
-        return f'Student researcher: {fields[0]}; programme: {fields[1]}; email: {fields[2]}.\nSupervisor: {fields[3]}; email: {fields[4]}; telephone: {fields[5]}.\nParticipant rights: Human Research Ethics Committee, HKU; hrec@hku.hk; +852 3917 5267 (verify current contact before use).'
+        return f'If you have any questions about this research, please contact me, {fields[0]} (email: {fields[2]}), or my research project supervisor, {fields[3]} (email: {fields[4]}; telephone: {fields[5]}).\nIf you have questions about your rights as a research participant, please contact the Human Research Ethics Committee, The University of Hong Kong (telephone: +852 3917 5267; email: hrec@hku.hk). Verify the current participant-rights contact before use.'
     if lang == 'zh-Hant':
-        return f'學生研究者：{fields[0]}；課程：{fields[1]}；電郵：{fields[2]}。\n導師：{fields[3]}；電郵：{fields[4]}；電話：{fields[5]}。\n參與者權益：香港大學研究操守委員會；hrec@hku.hk；+852 3917 5267（使用前核對最新聯絡資料）。'
-    return f'学生研究者：{fields[0]}；课程：{fields[1]}；电子邮箱：{fields[2]}。\n导师：{fields[3]}；电子邮箱：{fields[4]}；电话：{fields[5]}。\n参与者权益：香港大学研究操守委员会；hrec@hku.hk；+852 3917 5267（使用前核对最新联系信息）。'
+        return f'如對本研究有任何疑問，歡迎聯絡本人{fields[0]}（電郵：{fields[2]}），或本人的研究導師{fields[3]}（電郵：{fields[4]}；電話：{fields[5]}）。\n如欲了解研究參與者的權益，請聯絡香港大學研究操守委員會（電話：+852 3917 5267；電郵：hrec@hku.hk）。使用前須核對最新權益查詢聯絡資料。'
+    return f'如对本研究有任何疑问，欢迎联系本人{fields[0]}（电子邮箱：{fields[2]}），或本人的研究导师{fields[3]}（电子邮箱：{fields[4]}；电话：{fields[5]}）。\n如欲了解研究参与者的权益，请联系香港大学研究操守委员会（电话：+852 3917 5267；电子邮箱：hrec@hku.hk）。使用前须核对最新权益咨询联系信息。'
+
+def introduction(study, doc, lang):
+    student, supervisor = study.get('student', {}), study.get('supervisor', {})
+    name, programme, sup = value(student.get('name')), value(student.get('programme')), value(supervisor.get('name'))
+    if lang == 'en':
+        opening = f'My name is {name}. I am a student enrolled in the {programme} programme in the Faculty of Education, The University of Hong Kong. I am conducting this research project under the supervision of {sup}.'
+        invite = {'principal': 'I am writing to request permission for the school activities described below.', 'parent': 'I am writing to invite your child to take part in the research described below.', 'student': 'I would like to invite you to join the study described below. You can ask questions and choose whether to join.'}.get(doc['audience'], 'I am writing to invite you to take part in the research described below.')
+    elif lang == 'zh-Hant':
+        opening = f'本人{name}現就讀香港大學教育學院{programme}課程，正於導師{sup}指導下進行本研究。'
+        invite = {'principal': '謹此致函申請貴校准許下述校內研究活動。', 'parent': '謹此邀請貴子弟參與下述研究。', 'student': '我想邀請你參加下面的研究活動。你可以先問問題，再決定要不要參加。'}.get(doc['audience'], '謹此邀請您參與下述研究。')
+    else:
+        opening = f'本人{name}现就读香港大学教育学院{programme}课程，正于导师{sup}指导下进行本研究。'
+        invite = {'principal': '谨此致函申请贵校准许下述校内研究活动。', 'parent': '谨此邀请您的孩子参与下述研究。', 'student': '我想邀请你参加下面的研究活动。你可以先问问题，再决定要不要参加。'}.get(doc['audience'], '谨此邀请您参与下述研究。')
+    return opening + '\n' + invite
 
 def reply(study, doc, lang):
     override = doc.get('reply_override', {}).get(lang)
@@ -244,7 +258,7 @@ def consent(study, doc, lang):
     notice = {'en': 'DRAFT — verify with your supervisor before use', 'zh-Hant': '草稿　使用前須與導師核對', 'zh-Hans': '草稿　使用前须与导师核对'}[lang]
     if study['example']:
         notice += ' | FICTIONAL TEACHING EXAMPLE / 虛構教學示例 / 虚构教学示例'
-    parts = [f'# {title}', notice, value(study.get('title', {}).get(lang))]
+    parts = [f'# {title}', notice, value(study.get('title', {}).get(lang)), introduction(study, doc, lang)]
     t = doc.get('texts', {}).get(lang, {})
     for n, key in enumerate(SECTIONS):
         parts += ['## ' + LABELS[lang][n], value(t.get(key))]
@@ -252,10 +266,7 @@ def consent(study, doc, lang):
         parts += ['## ' + LABELS[lang][11], value(t.get('recording_rights'))]
     parts += ['## ' + LABELS[lang][12], common_contacts(study, lang),
               '## ' + LABELS[lang][13], reply(study, doc, lang)]
-    refs = {'en': 'HREC Reference Number: __________________\nApproval expiry (if applicable): __________________',
-            'zh-Hant': '香港大學研究操守委員會參考編號：__________________\n批准有效期（如適用）：__________________',
-            'zh-Hans': '香港大学研究操守委员会参考编号：__________________\n批准有效期（如适用）：__________________'}
-    parts += [refs[lang], 'Prepared / 擬備日期 / 拟备日期: ' + value(study.get('prepared_date'))]
+    parts += ['Prepared / 擬備日期 / 拟备日期: ' + value(study.get('prepared_date'))]
     return '\n\n'.join(parts) + '\n'
 
 FIELDS = [('Name of student investigator:', 'student.name'), ('Programme:', 'student.programme'),

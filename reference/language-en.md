@@ -16,6 +16,8 @@ Child: “You can say no. You can ask us to stop. Your teacher will not be upset
 “Reports will use pseudonyms and remove or generalise identifying details. The researcher will know who you are, so the interview is confidential rather than anonymous at collection. [State access, storage, key management and retention.] Confidentiality may be limited by applicable legal disclosure obligations. [State relevant additional safeguards.]”
 
 ## Contacts
-“Student researcher: [name, programme, email]. Supervisor: [name, email, readily reachable supervisor telephone for Hong Kong studies]. Participant rights: Human Research Ethics Committee, HKU, +852 3917 5267, hrec@hku.hk.”
+“If you have any questions about this research, please contact me, [student name] (email: [student email]), or my research project supervisor, [supervisor name] (email: [supervisor email]; telephone: [readily reachable supervisor telephone]).”
 
-Use blank ethics reference fields in drafts; use the real authority and reference from the actual approval letter before recruitment. Never invent a number or sign a declaration.
+For participant-rights enquiries, separately provide the applicable current rights contact. Do not present the student as a staff principal investigator or the supervisor as the student researcher.
+
+This master's version omits HREC/reference-number and approval-expiry fields entirely, including blank placeholders. Do not ask the student to add them before recruitment. Required approval still follows the MEd process; never invent approval or sign a declaration.
