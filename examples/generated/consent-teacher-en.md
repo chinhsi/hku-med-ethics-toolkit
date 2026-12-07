@@ -4,7 +4,7 @@ DRAFT — verify with your supervisor before use | FICTIONAL TEACHING EXAMPLE / 
 
 Teachers’ decisions about AI-generated lesson materials
 
-My name is Student Researcher (fictional). I am a student enrolled in the MEd (teaching example) programme in the Faculty of Education, The University of Hong Kong. I am conducting this research project under the supervision of Supervisor (fictional).
+My name is __________________. I am a student enrolled in the MEd (teaching example) programme in the Faculty of Education, The University of Hong Kong. I am conducting this research project under the supervision of __________________.
 I am writing to invite you to take part in the research described below.
 
 ## Purpose
@@ -57,7 +57,11 @@ Audio recording would start only after you separately agree. You could decline r
 
 ## Research contacts
 
-If you have any questions about this research, please contact me, Student Researcher (fictional) (email: student@example.invalid), or my research project supervisor, Supervisor (fictional) (email: supervisor@example.invalid; telephone: TO CONFIRM — supervisor telephone).
+If you have any questions about this research, please contact me or my research project supervisor using the details below.
+Student researcher (my name): __________________
+Email: __________________; telephone: __________________.
+My research project supervisor: __________________
+Email: __________________; telephone: __________________.
 If you have questions about your rights as a research participant, please contact the Human Research Ethics Committee, The University of Hong Kong (telephone: +852 3917 5267; email: hrec@hku.hk). Verify the current participant-rights contact before use.
 
 ## Reply slip

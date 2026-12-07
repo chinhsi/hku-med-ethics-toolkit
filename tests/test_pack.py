@@ -22,9 +22,35 @@ class PackTests(unittest.TestCase):
         issues = pack.check(self.study, ROOT/'examples')
         self.assertTrue(any('supervisor.phone' in e for e in issues))
         for lang in pack.LANGS:
-            text = pack.consent(self.study, self.study['documents'][0], lang)
-            self.assertNotIn('+852 6000 0000', text)
-            self.assertIn('[TO CONFIRM]', text)
+            text = pack.common_contacts(self.study, lang)
+            self.assertEqual(text.count('+852 6000 0000'), 1)
+            self.assertIn('telephone: __________________' if lang == 'en' else ('電話：__________________' if lang == 'zh-Hant' else '电话：__________________'), text)
+
+    def test_student_and_supervisor_contacts_are_separate_and_complete(self):
+        self.study['student'].update(name='Student A', email='student@university.test', phone='+852 6000 0001')
+        self.study['supervisor'].update(name='Supervisor B', email='supervisor@university.test', phone='+852 3000 0002')
+        for audience in pack.ROLES:
+            doc = copy.deepcopy(self.study['documents'][0])
+            doc['audience'] = audience
+            for lang in pack.LANGS:
+                with self.subTest(audience=audience, lang=lang):
+                    text = pack.consent(self.study, doc, lang)
+                    for person in ('student', 'supervisor'):
+                        for key in ('name', 'email', 'phone'):
+                            self.assertIn(self.study[person][key], text)
+
+    def test_missing_contacts_stay_blank_and_are_reported(self):
+        self.study['student'].update(name='', email='', phone='')
+        self.study['supervisor'].update(name='', email='', phone='')
+        issues = pack.check(self.study, ROOT/'examples')
+        for person in ('student', 'supervisor'):
+            for key in ('name', 'email', 'phone'):
+                self.assertTrue(any(person+'.'+key in issue for issue in issues))
+        for lang in pack.LANGS:
+            text = pack.common_contacts(self.study, lang)
+            self.assertEqual(text.count('__________________'), 6)
+            self.assertNotIn('Prof. Lin', text)
+            self.assertNotIn('example.invalid', text)
 
     def test_recording_choices_follow_each_audience(self):
         d = self.study['documents'][0]
@@ -36,6 +62,7 @@ class PackTests(unittest.TestCase):
             pack.check(self.study, ROOT/'examples')
 
     def test_master_student_voice_and_no_hrec_number_in_every_audience_and_language(self):
+        self.study['supervisor']['name'] = 'Supervisor B'
         forbidden = ('HREC Reference Number', 'Approval expiry', '參考編號', '参考编号', '批准有效期')
         contacts = {'en': 'or my research project supervisor', 'zh-Hant': '或本人的研究導師', 'zh-Hans': '或本人的研究导师'}
         for audience in pack.ROLES:

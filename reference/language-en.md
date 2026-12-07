@@ -16,7 +16,9 @@ Child: “You can say no. You can ask us to stop. Your teacher will not be upset
 “Reports will use pseudonyms and remove or generalise identifying details. The researcher will know who you are, so the interview is confidential rather than anonymous at collection. [State access, storage, key management and retention.] Confidentiality may be limited by applicable legal disclosure obligations. [State relevant additional safeguards.]”
 
 ## Contacts
-“If you have any questions about this research, please contact me, [student name] (email: [student email]), or my research project supervisor, [supervisor name] (email: [supervisor email]; telephone: [readily reachable supervisor telephone]).”
+“If you have any questions about this research, please contact me, __________________ (email: __________________; telephone: __________________), or my research project supervisor, __________________ (email: __________________; telephone: __________________).”
+
+All six contact fields stay blank in the template. Fill them only with this student's and their own supervisor's verified details; do not assume the supervisor is Prof. Lin. Missing student telephone is a missing item, not a reason to omit the field. The student's telephone never replaces the supervisor's telephone.
 
 For participant-rights enquiries, separately provide the applicable current rights contact. Do not present the student as a staff principal investigator or the supervisor as the student researcher.
 

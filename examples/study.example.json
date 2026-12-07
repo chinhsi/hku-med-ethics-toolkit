@@ -9,15 +9,16 @@
     "audio"
   ],
   "student": {
-    "name": "Student Researcher (fictional)",
+    "name": "",
     "programme": "MEd (teaching example)",
     "university_number": "TO CONFIRM",
-    "email": "student@example.invalid"
+    "email": "",
+    "phone": ""
   },
   "supervisor": {
-    "name": "Supervisor (fictional)",
-    "email": "supervisor@example.invalid",
-    "phone": "TO CONFIRM — supervisor telephone",
+    "name": "",
+    "email": "",
+    "phone": "",
     "phone_confirmed": false
   },
   "title": {

@@ -4,7 +4,7 @@
 
 教師對 AI 生成課堂材料的取捨
 
-本人Student Researcher (fictional)現就讀香港大學教育學院MEd (teaching example)課程，正於導師Supervisor (fictional)指導下進行本研究。
+本人__________________現就讀香港大學教育學院MEd (teaching example)課程，正於導師__________________指導下進行本研究。
 謹此邀請您參與下述研究。
 
 ## 研究目的
@@ -57,7 +57,11 @@
 
 ## 研究聯絡資料
 
-如對本研究有任何疑問，歡迎聯絡本人Student Researcher (fictional)（電郵：student@example.invalid），或本人的研究導師Supervisor (fictional)（電郵：supervisor@example.invalid；電話：TO CONFIRM — supervisor telephone）。
+如對本研究有任何疑問，歡迎聯絡本人或本人的研究導師。
+學生研究者（本人）姓名：__________________
+電郵：__________________；電話：__________________。
+研究導師姓名：__________________
+電郵：__________________；電話：__________________。
 如欲了解研究參與者的權益，請聯絡香港大學研究操守委員會（電話：+852 3917 5267；電郵：hrec@hku.hk）。使用前須核對最新權益查詢聯絡資料。
 
 ## 回條

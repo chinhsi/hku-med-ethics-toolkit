@@ -2,7 +2,9 @@
 
 Start with examples/study.example.json (fictional; cannot recruit with it). Missing text stays TO CONFIRM and appears in checks. The renderer does not translate, assess risk or certify compliance.
 
-Shared fields: schema=1; route="capstone"; example (boolean); in_hong_kong, school_based, human_participants (explicit booleans); recording_modes (explicit array of audio/video or []); student {name, programme, university_number, email, optional phone}; supervisor {name,email,phone,phone_confirmed}; title {en,zh-Hant,zh-Hans}; start_date,end_date,prepared_date (ISO); source_map [{field,source,location}].
+Shared fields: schema=1; route="capstone"; example (boolean); in_hong_kong, school_based, human_participants (explicit booleans); recording_modes (explicit array of audio/video or []); student {name, programme, university_number, email, phone}; supervisor {name,email,phone,phone_confirmed}; title {en,zh-Hant,zh-Hans}; start_date,end_date,prepared_date (ISO); source_map [{field,source,location}].
+
+Consent contact paragraphs include both the student's name/email/telephone and the supervisor's name/email/telephone. Populate them only from this student's supplied, verified details. Missing contacts render as blank lines and are listed for checking; do not borrow Prof. Lin's or another supervisor's details. Public examples intentionally leave all six contact fields empty.
 
 summary: {en,zh-Hant,zh-Hans}. English is used for the application summary. Describe goal, proposed action, participants if relevant, ordered methods and safeguards; render to verify one page.
 

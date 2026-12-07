@@ -34,6 +34,12 @@ ROLE_NAMES = {
 def value(x):
     return str(x).strip() if x is not None and str(x).strip() else '[TO CONFIRM]'
 
+def contact_value(x):
+    """Keep missing contact fields blank; never import another student's contacts."""
+    if x is None or not str(x).strip() or re.search(r'TO CONFIRM|待確認|待确认|\{\{|example\.invalid', str(x), re.I):
+        return '__________________'
+    return str(x).strip()
+
 def xml_text(text):
     return escape(INVALID_XML.sub(' ', str(text)))
 
@@ -121,6 +127,8 @@ def check(study, base):
     for role, keys in [('student', ('name', 'programme', 'university_number', 'email')), ('supervisor', ('name', 'email'))]:
         for key in keys:
             required(study.get(role, {}), key, role + '.')
+    if study['human_participants']:
+        required(study.get('student', {}), 'phone', 'student.')
     for lang in LANGS:
         required(study.get('title', {}), lang, 'title.')
         required(study.get('summary', {}), lang, 'summary.')
@@ -204,17 +212,18 @@ def check(study, base):
 
 def common_contacts(study, lang):
     a, b = study.get('student', {}), study.get('supervisor', {})
-    fields = [value(a.get('name')), value(a.get('programme')), value(a.get('email')),
-              value(b.get('name')), value(b.get('email')), value(b.get('phone'))]
+    fields = [contact_value(a.get('name')), value(a.get('programme')), contact_value(a.get('email')),
+              contact_value(b.get('name')), contact_value(b.get('email')), contact_value(b.get('phone')),
+              contact_value(a.get('phone'))]
     if lang == 'en':
-        return f'If you have any questions about this research, please contact me, {fields[0]} (email: {fields[2]}), or my research project supervisor, {fields[3]} (email: {fields[4]}; telephone: {fields[5]}).\nIf you have questions about your rights as a research participant, please contact the Human Research Ethics Committee, The University of Hong Kong (telephone: +852 3917 5267; email: hrec@hku.hk). Verify the current participant-rights contact before use.'
+        return f'If you have any questions about this research, please contact me or my research project supervisor using the details below.\nStudent researcher (my name): {fields[0]}\nEmail: {fields[2]}; telephone: {fields[6]}.\nMy research project supervisor: {fields[3]}\nEmail: {fields[4]}; telephone: {fields[5]}.\nIf you have questions about your rights as a research participant, please contact the Human Research Ethics Committee, The University of Hong Kong (telephone: +852 3917 5267; email: hrec@hku.hk). Verify the current participant-rights contact before use.'
     if lang == 'zh-Hant':
-        return f'如對本研究有任何疑問，歡迎聯絡本人{fields[0]}（電郵：{fields[2]}），或本人的研究導師{fields[3]}（電郵：{fields[4]}；電話：{fields[5]}）。\n如欲了解研究參與者的權益，請聯絡香港大學研究操守委員會（電話：+852 3917 5267；電郵：hrec@hku.hk）。使用前須核對最新權益查詢聯絡資料。'
-    return f'如对本研究有任何疑问，欢迎联系本人{fields[0]}（电子邮箱：{fields[2]}），或本人的研究导师{fields[3]}（电子邮箱：{fields[4]}；电话：{fields[5]}）。\n如欲了解研究参与者的权益，请联系香港大学研究操守委员会（电话：+852 3917 5267；电子邮箱：hrec@hku.hk）。使用前须核对最新权益咨询联系信息。'
+        return f'如對本研究有任何疑問，歡迎聯絡本人或本人的研究導師。\n學生研究者（本人）姓名：{fields[0]}\n電郵：{fields[2]}；電話：{fields[6]}。\n研究導師姓名：{fields[3]}\n電郵：{fields[4]}；電話：{fields[5]}。\n如欲了解研究參與者的權益，請聯絡香港大學研究操守委員會（電話：+852 3917 5267；電郵：hrec@hku.hk）。使用前須核對最新權益查詢聯絡資料。'
+    return f'如对本研究有任何疑问，欢迎联系本人或本人的研究导师。\n学生研究者（本人）姓名：{fields[0]}\n电子邮箱：{fields[2]}；电话：{fields[6]}。\n研究导师姓名：{fields[3]}\n电子邮箱：{fields[4]}；电话：{fields[5]}。\n如欲了解研究参与者的权益，请联系香港大学研究操守委员会（电话：+852 3917 5267；电子邮箱：hrec@hku.hk）。使用前须核对最新权益咨询联系信息。'
 
 def introduction(study, doc, lang):
     student, supervisor = study.get('student', {}), study.get('supervisor', {})
-    name, programme, sup = value(student.get('name')), value(student.get('programme')), value(supervisor.get('name'))
+    name, programme, sup = contact_value(student.get('name')), value(student.get('programme')), contact_value(supervisor.get('name'))
     if lang == 'en':
         opening = f'My name is {name}. I am a student enrolled in the {programme} programme in the Faculty of Education, The University of Hong Kong. I am conducting this research project under the supervision of {sup}.'
         invite = {'principal': 'I am writing to request permission for the school activities described below.', 'parent': 'I am writing to invite your child to take part in the research described below.', 'student': 'I would like to invite you to join the study described below. You can ask questions and choose whether to join.'}.get(doc['audience'], 'I am writing to invite you to take part in the research described below.')
@@ -282,6 +291,8 @@ def field(study, path):
         x = x.get(part, {}) if isinstance(x, dict) else {}
     if path == 'human_participants':
         return 'Yes' if x is True else 'No' if x is False else '[TO CONFIRM]'
+    if path in ('student.name', 'student.email', 'supervisor.name', 'supervisor.email'):
+        return contact_value(x if not isinstance(x, dict) else None)
     return value(x if not isinstance(x, dict) else None)
 
 def fill_official(template, study):
